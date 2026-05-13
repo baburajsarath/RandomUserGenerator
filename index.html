@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random User Generator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+</head>
+
+<body class="bg-dark">
+
+    <div id="result" style="height: 100vh;"
+        class="container d-flex justify-content-center align-items-center">
+    </div>
+
+</body>
+
+<script>
+
+const result = document.getElementById("result")
+
+function getRandomUser() {
+
+    const xhr = new XMLHttpRequest()
+
+    xhr.open("GET", "https://dummyjson.com/users")
+
+    xhr.send()
+
+    xhr.onreadystatechange = () => {
+
+        if (xhr.readyState == 4 && xhr.status == 200) {
+
+            const response = JSON.parse(xhr.responseText)
+
+            const allUsers = response.users
+
+            const randomIndex = Math.floor(Math.random() * allUsers.length)
+
+            const randomUser = allUsers[randomIndex]
+
+            result.innerHTML = `
+
+            <div class="shadow p-5 rounded d-flex justify-content-center align-items-center flex-column bg-info text-light text-center">
+
+                <h1 class="mb-4 fw-bold">Random User Generator</h1>
+
+                <div style="width: 120px; height: 120px; border-radius: 50%;"
+                    class="shadow bg-light d-flex justify-content-center align-items-center mb-3">
+
+                    <img width="100px" height="100px"
+                        src="${randomUser.image}"
+                        alt="picture">
+                </div>
+
+                <h2>${randomUser.firstName} ${randomUser.maidenName} ${randomUser.lastName}</h2>
+
+                <h4>Age : ${randomUser.age}</h4>
+
+                <h4>Gender : ${randomUser.gender}</h4>
+
+                 <h5>DOB : ${randomUser.birthDate}</h5>
+
+                <h4> Blood Group : ${randomUser.bloodGroup}</h4>
+
+                <h5>Email : ${randomUser.email}</h5>
+
+                <h5>Phone No : ${randomUser.phone}</h5>
+
+                <h5>Company : ${randomUser.company.name}</h5>
+
+                <button onclick="getRandomUser()" 
+                    class="btn btn-success mt-4">
+                    Next User
+                </button>
+
+            </div>
+            `
+        }
+        else {
+            console.log('API call failed!!!');
+        }
+    }
+}
+
+getRandomUser()
+
+</script>
+</html>
